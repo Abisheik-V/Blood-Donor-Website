@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — ShareLife</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+    .navbar { background: #e53935; }
+    .navbar .nav-link, .navbar-brand { color: #fff !important; font-weight: 500; }
+    .navbar .nav-link:hover { text-decoration: underline; }
+    .navbar .nav-link.active { text-decoration: underline; font-weight: 600; }
+    .page-header { background: linear-gradient(to right, #e53935, #ff6b6b); color: #fff; padding: 60px 20px; text-align: center; }
+    .page-header h1 { font-size: 2rem; font-weight: bold; }
+    .event-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 25px; transition: 0.3s; }
+    .event-card:hover { transform: translateY(-5px); }
+    .event-date { font-size: 0.9rem; font-weight: 600; color: #e53935; }
+    footer { background: #222; color: #ddd; padding: 40px 20px; margin-top: 40px; }
+    footer h5 { color: #fff; margin-bottom: 15px; }
+    footer a { color: #bbb; text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid #444; margin-top: 20px; padding-top: 15px; text-align: center; font-size: 0.9rem; color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ShareLife</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+          <li class="nav-item"><a class="nav-link" href="request.html">Request Blood</a></li>
+          <li class="nav-item"><a class="nav-link" href="find.html">Find Donors</a></li>
+          <li class="nav-item"><a class="nav-link" href="banks.html">Blood Banks</a></li>
+          <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="volunteer.html">Volunteer</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header" data-aos="fade-up">
+    <div class="container">
+      <h1>Upcoming Events & Donation Camps</h1>
+      <p>Join hands in saving lives. Find events near you and register today!</p>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="container my-4">
+    <form id="eventSearchForm" class="row g-3 bg-white p-3 rounded shadow-sm" data-aos="fade-up">
+      <div class="col-md-10">
+        <input type="text" class="form-control" id="eventCity" placeholder="Search by city">
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-danger w-100">Search</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Events List -->
+  <section class="container my-5">
+    <div id="eventList">
+      <!-- Event cards will be loaded here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>About ShareLife</h5>
+          <p>ShareLife connects donors, hospitals, and volunteers to ensure no life is lost due to lack of blood.</p>
+        </div>
+        <div class="col-md-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="request.html">Request Blood</a></li>
+            <li><a href="find.html">Find Donors</a></li>
+            <li><a href="banks.html">Blood Banks</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Resources</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html">Eligibility & Safety</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="blog.html">Stories & Blogs</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Contact Us</h5>
+          <p>Email: abisheikj2703@gmail.com<br>Phone: +91 95007 81257</p>
+          <div>
+             <a href="#" class="text-white me-2"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" width="24" alt="Facebook"></a>
+                    <a href="#" class="text-white me-2"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" width="24" alt="Instagram"></a>
+                    <a href="#" class="text-white me-2"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/twitter.svg" width="24" alt="Twitter"></a>
+                    <a href="#" class="text-white"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/youtube.svg" width="24" alt="YouTube"></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 ShareLife. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Dummy event data
+    const events = [
+      {
+        title: "Mega Blood Donation Camp",
+        date: "15 Oct 2025",
+        city: "Sivakasi",
+        location: "City Community Hall",
+        desc: "Join Sivakasi’s largest blood donation camp. Free health check-up and donor certificates included."
+      },
+      {
+        title: "Awareness Workshop & Camp",
+        date: "22 Oct 2025",
+        city: "Madurai",
+        location: "Velammal Medical College",
+        desc: "Learn about safe donation practices followed by a voluntary donation drive."
+      },
+      {
+        title: "Youth Blood Drive",
+        date: "5 Nov 2025",
+        city: "Chennai",
+        location: "Anna University Grounds",
+        desc: "Special event for students and youth volunteers to come forward and donate."
+      }
+    ];
+
+    function displayEvents(list) {
+      const eventList = document.getElementById("eventList");
+      eventList.innerHTML = "";
+      if(list.length === 0){
+        eventList.innerHTML = "<p class='text-muted'>No events found.</p>";
+        return;
+      }
+      list.forEach(ev => {
+        eventList.innerHTML += `
+          <div class="event-card" data-aos="fade-up">
+            <h4>${ev.title}</h4>
+            <p class="event-date">${ev.date} • ${ev.city}</p>
+            <p><strong>Location:</strong> ${ev.location}</p>
+            <p>${ev.desc}</p>
+            <button class="btn btn-outline-danger btn-sm">Register</button>
+          </div>
+        `;
+      });
+    }
+
+    // Initial load
+    displayEvents(events);
+
+    // Search filter
+    document.getElementById("eventSearchForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const city = document.getElementById("eventCity").value.toLowerCase();
+      const filtered = events.filter(ev => ev.city.toLowerCase().includes(city));
+      displayEvents(filtered);
+    });
+  </script>
+</body>
+</html>

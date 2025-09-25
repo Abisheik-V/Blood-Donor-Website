@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Banks — ShareLife</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+    .navbar { background: #e53935; }
+    .navbar .nav-link, .navbar-brand { color: #fff !important; font-weight: 500; }
+    .navbar .nav-link:hover { text-decoration: underline; }
+    .navbar .nav-link.active { text-decoration: underline; font-weight: 600; }
+    .page-header { background: linear-gradient(to right, #e53935, #ff6b6b); color: #fff; padding: 60px 20px; text-align: center; }
+    .page-header h1 { font-size: 2rem; font-weight: bold; }
+    .search-section { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    .bank-card { background: #fff; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); padding: 20px; margin-bottom: 20px; }
+    .bank-card h5 { margin-bottom: 5px; }
+    .inventory { font-size: 0.9rem; margin-top: 10px; }
+    footer { background: #222; color: #ddd; padding: 40px 20px; margin-top: 40px; }
+    footer h5 { color: #fff; margin-bottom: 15px; }
+    footer a { color: #bbb; text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid #444; margin-top: 20px; padding-top: 15px; text-align: center; font-size: 0.9rem; color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ShareLife</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+          <li class="nav-item"><a class="nav-link" href="request.html">Request Blood</a></li>
+          <li class="nav-item"><a class="nav-link" href="find.html">Find Donors</a></li>
+          <li class="nav-item"><a class="nav-link active" href="banks.html">Blood Banks</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="volunteer.html">Volunteer</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header" data-aos="fade-up">
+    <div class="container">
+      <h1>Partnered Blood Banks</h1>
+      <p>Check inventories and availability of blood units in nearby banks.</p>
+    </div>
+  </section>
+
+  <!-- Search & Filter -->
+  <section class="container my-5">
+    <div class="search-section" data-aos="fade-up">
+      <form id="bankSearchForm" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">City</label>
+          <input type="text" class="form-control" id="bankCity" placeholder="Enter city">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Blood Group</label>
+          <select class="form-select" id="bankBlood">
+            <option value="">All</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-danger w-100">Search</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Blood Bank List -->
+  <section class="container mb-5">
+    <div id="bankList" data-aos="fade-up">
+      <!-- Bank Cards will load here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <h5>About ShareLife</h5>
+          <p>ShareLife connects donors, hospitals, and volunteers to ensure no life is lost due to lack of blood.</p>
+        </div>
+        <div class="col-md-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="request.html">Request Blood</a></li>
+            <li><a href="find.html">Find Donors</a></li>
+            <li><a href="events.html">Events</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Resources</h5>
+          <ul class="list-unstyled">
+            <li><a href="about.html">Eligibility & Safety</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+            <li><a href="blog.html">Stories & Blogs</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Contact Us</h5>
+          <p>Email: abisheikj2703@gmail.com<br>Phone: +91 95007 81257</p>
+          <div>
+            <a href="#" class="text-white me-2"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" width="24" alt="Facebook"></a>
+                    <a href="#" class="text-white me-2"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" width="24" alt="Instagram"></a>
+                    <a href="#" class="text-white me-2"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/twitter.svg" width="24" alt="Twitter"></a>
+                    <a href="#" class="text-white"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/youtube.svg" width="24" alt="YouTube"></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 ShareLife. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Dummy blood bank data
+    const banks = [
+      {
+        name: "Red Cross Blood Bank",
+        city: "Sivakasi",
+        phone: "011-22223333",
+        inventory: { "A+": 12, "B+": 7, "O-": 4, "AB+": 5 }
+      },
+      {
+        name: "LifeCare Blood Bank",
+        city: "Madurai",
+        phone: "022-44556677",
+        inventory: { "O+": 15, "A-": 3, "B-": 6 }
+      },
+      {
+        name: "Hope Blood Center",
+        city: "Chennai",
+        phone: "044-33445566",
+        inventory: { "A+": 8, "O+": 10, "AB-": 2 }
+      }
+    ];
+
+    function displayBanks(list) {
+      const bankList = document.getElementById("bankList");
+      bankList.innerHTML = "";
+      if(list.length === 0){
+        bankList.innerHTML = "<p class='text-muted'>No blood banks found.</p>";
+        return;
+      }
+      list.forEach(bank => {
+        let invHtml = "";
+        for(const [group, units] of Object.entries(bank.inventory)){
+          invHtml += `<span class="badge bg-light text-dark me-2 mb-2">${group}: ${units} units</span>`;
+        }
+        bankList.innerHTML += `
+          <div class="bank-card" data-aos="fade-up">
+            <h5>${bank.name}</h5>
+            <p><strong>City:</strong> ${bank.city}</p>
+            <p><strong>Phone:</strong> ${bank.phone}</p>
+            <div class="inventory"><strong>Inventory:</strong><br>${invHtml}</div>
+          </div>
+        `;
+      });
+    }
+
+    // Initial load
+    displayBanks(banks);
+
+    // Search filter
+    document.getElementById("bankSearchForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const city = document.getElementById("bankCity").value.toLowerCase();
+      const blood = document.getElementById("bankBlood").value;
+      const filtered = banks.filter(bank =>
+        (city === "" || bank.city.toLowerCase().includes(city)) &&
+        (blood === "" || bank.inventory[blood] > 0)
+      );
+      displayBanks(filtered);
+    });
+  </script>
+</body>
+</html>
